@@ -91,13 +91,15 @@
     };
     const buscar = () => {
       const t = norm(input.value.trim());
-      if (!t) { out.innerHTML = ''; modo = null; return; }
+      if (!t) { modo = 'all'; visibles = 25; pintarTodos(); return; }
       const r = lista.filter(p => norm(p.nombre).includes(t) || String(p.dorsal) === t || norm(p.club).includes(t));
       modo = 'search';
       out.innerHTML = r.length
-        ? `<p class="rcount">${r.length} resultado${r.length > 1 ? 's' : ''}${r.length > 10 ? ' · se muestran los 10 primeros' : ''}</p>` + tabla(r.slice(0, 10).map(fila).join('')) + `<p class="rmore"><button type="button" data-act="close">Cerrar</button></p>`
+        ? `<p class="rcount">${r.length} resultado${r.length > 1 ? 's' : ''}${r.length > 10 ? ' · se muestran los 10 primeros' : ''}</p>` + tabla(r.slice(0, 10).map(fila).join('')) + `<p class="rmore"><button type="button" data-act="open">Ver toda la clasificación</button></p>`
         : `<p class="rcount">No hay ningún corredor con «${input.value}» en ${c.nombre}.</p>`;
     };
+
+    modo = 'all'; visibles = 25; pintarTodos();
 
     box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); buscar(); });
     input.addEventListener('input', () => { if (modo === 'search' || input.value.length > 2) buscar(); });
@@ -105,7 +107,8 @@
       const act = e.target.dataset.act; if (!act) return;
       if (act === 'all') { modo = 'all'; visibles = 25; input.value = ''; pintarTodos(); }
       if (act === 'more') { visibles += 100; pintarTodos(); }
-      if (act === 'close') { out.innerHTML = ''; modo = null; input.value = ''; }
+      if (act === 'close') { out.innerHTML = '<p class="rmore"><button type="button" data-act="open">Mostrar clasificación</button></p>'; modo = null; input.value = ''; }
+      if (act === 'open') { modo = 'all'; visibles = 25; pintarTodos(); }
       if (act === 'csv') descargar(key);
       if (act === 'pdf') imprimir(box, key);
     });
