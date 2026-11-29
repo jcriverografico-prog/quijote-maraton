@@ -62,3 +62,30 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries =
   entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
 }, { threshold: .1 }) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+// Visor de carteles (ediciones anteriores)
+const lb = document.getElementById('lightbox');
+if (lb) {
+  const items = [...document.querySelectorAll('[data-poster]')];
+  let idx = 0;
+  const show = i => {
+    idx = (i + items.length) % items.length;
+    const a = items[idx];
+    lb.querySelector('img').src = a.getAttribute('href');
+    lb.querySelector('img').alt = a.querySelector('img').alt;
+    lb.querySelector('figcaption').textContent = a.dataset.poster;
+    lb.classList.add('open');
+  };
+  items.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); show(i); }));
+  lb.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
+  lb.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
+  const close = () => lb.classList.remove('open');
+  lb.querySelector('.lb-close').addEventListener('click', close);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+}

@@ -496,3 +496,33 @@ h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.015em}
 .rtable td:nth-child(4),.rtable td:nth-child(7),.rtable td:nth-child(8),.rtable th{white-space:nowrap}
 #media.res2{background-position:right center}
 .demo-bar{line-height:1.45;padding:7px 16px}
+
+/* ---- Logos de organizadores y colaboradores ---- */
+.sponsors2{padding:50px 0 60px;background:var(--white)}
+.sponsors2 .wrap{max-width:1000px}
+.sponsors2 h4{text-align:center;font-size:.95rem;font-weight:400;text-transform:uppercase;letter-spacing:.02em;color:var(--navy);padding-bottom:8px;border-bottom:1px solid #c9c8dc;margin:0 0 22px}
+.sp-top{display:grid;grid-template-columns:1fr 1.5fr;gap:60px;margin-bottom:20px}
+.sp-row,.sp-grid{list-style:none;display:grid;align-items:center;justify-items:center;gap:18px 26px}
+.sp-row{grid-auto-flow:column;grid-auto-columns:1fr}
+.sp-grid{grid-template-columns:repeat(6,1fr);margin-bottom:34px}
+.sp-grid.ins{grid-template-columns:repeat(4,1fr);margin-bottom:0}
+.sponsors2 img{width:100%;max-width:130px;height:auto;max-height:80px;object-fit:contain;mix-blend-mode:multiply}
+.sp-grid.ins img{max-width:180px}
+@media (max-width:820px){.sp-top{grid-template-columns:1fr;gap:20px}.sp-grid{grid-template-columns:repeat(3,1fr)}.sp-grid.ins{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- Ediciones anteriores con carteles ---- */
+.ed-sec{background:var(--white)}
+.years{gap:40px 46px;max-width:820px}
+.year img{width:100%;aspect-ratio:5/7;object-fit:cover;box-shadow:0 10px 22px rgba(27,26,85,.22);transition:transform .3s,box-shadow .3s;background:#eee}
+.year:hover img{transform:translateY(-6px);box-shadow:0 18px 30px rgba(27,26,85,.3)}
+.year.featured{width:calc(25% - 34px)}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(15,14,51,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox figure{max-width:min(90vw,640px);text-align:center;color:var(--white)}
+.lightbox img{max-height:82vh;width:auto;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lightbox figcaption{margin-top:10px;font-weight:900;font-size:1.2rem}
+.lightbox button{position:absolute;background:none;border:0;color:var(--white);font-size:2.6rem;cursor:pointer;width:56px;height:56px;line-height:1}
+.lb-close{top:14px;right:16px;font-size:1.8rem!important}
+.lb-prev{left:10px;top:50%;transform:translateY(-50%)}.lb-next{right:10px;top:50%;transform:translateY(-50%)}
+.lightbox button:hover{color:var(--pink)}
+@media (max-width:700px){.year.featured{width:calc(50% - 23px)}}
