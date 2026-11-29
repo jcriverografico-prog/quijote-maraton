@@ -435,3 +435,23 @@ h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.015em}
   background:linear-gradient(var(--pink),var(--pink)) 0 0/100% 2px no-repeat,linear-gradient(var(--pink),var(--pink)) 0 74px/100% 2px no-repeat,linear-gradient(var(--pink),var(--pink)) 0 148px/100% 2px no-repeat}
 .home-sec.clas-sec.lines::before{bottom:36%}
 @media (max-width:700px){.home-sec{padding:56px 0}.home-sec .cards,.home-sec .clasif{max-width:360px}.bcard .band{font-size:4.4cqw}}
+
+/* ---- Ajuste fino a las proporciones del diseño original ---- */
+/* Hero: ocupa exactamente la pantalla al entrar (menos cabecera y aviso de demo) */
+.hero{height:calc(100svh - var(--top,105px));min-height:520px;max-height:1100px}
+.hero .wrap{width:auto;margin:0 0 0 14vw;padding:0 16px 6vh 0;max-width:46vw}
+.hero h1{font-size:clamp(3rem,6.2vw,7rem)}
+.hero .quote{font-size:clamp(1.2rem,2.2vw,2.5rem)}
+/* Tarjetas: ~21 % del ancho cada una y ~4 % de separación, como en el diseño */
+.home-sec .cards,.home-sec .clasif{grid-template-columns:repeat(3,min(21vw,420px));justify-content:center;gap:4vw;max-width:none}
+.home-sec .title{font-size:clamp(2rem,3.2vw,3.6rem);margin-bottom:3.2vw}
+.home-sec .intro{max-width:66vw;font-size:clamp(.95rem,1.05vw,1.2rem);margin-top:2.6vw}
+.home-sec{padding:4.5vw 0 5vw}
+@media (max-width:700px){
+  .hero{height:calc(100svh - var(--top,120px))}
+  .hero .wrap{margin:0 16px;max-width:none;padding:40px 0 0}
+  .home-sec .cards,.home-sec .clasif{grid-template-columns:1fr;max-width:340px;margin-inline:auto;gap:24px}
+  .home-sec .intro{max-width:none}
+  .home-sec{padding:56px 0}
+}
+.hero{background-position:center bottom}

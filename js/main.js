@@ -1,3 +1,7 @@
+// Altura real de la cabecera para que el hero ocupe justo la pantalla
+const setTop = () => { const h = document.querySelector('.header'); document.documentElement.style.setProperty('--top', (h.offsetTop + h.offsetHeight) + 'px'); };
+setTop(); addEventListener('resize', setTop);
+
 // Menú móvil
 const btn = document.querySelector('.menu-btn');
 const nav = document.querySelector('.nav');
