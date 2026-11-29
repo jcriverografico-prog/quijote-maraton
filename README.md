@@ -7,7 +7,7 @@ No es la web oficial de la carrera. Los formularios de inscripción, contacto y 
 ## Páginas (según el mapa del sitio "Después")
 - **Inicio:** `index.html`
 - **Actividades paralelas:** `noticias.html`, `concurso-cartel.html`
-- **Las carreras:** `inscripciones.html`, `maraton.html`, `media-maraton.html`, `diez-mil.html`, `clasificaciones.html`, `galeria.html`, `ediciones-anteriores.html`
+- **Las carreras:** `inscripciones.html` (una sola página para las tres distancias, con anclas `#maraton`, `#media` y `#diez`; se llega a inscribirse en dos clics), `clasificaciones.html`, `galeria.html`, `ediciones-anteriores.html`
 - **Guía del corredor:** `servicios.html` (servicios, alojamientos y cómo llegar) y `turismo.html`
 
 ## Sistema visual
@@ -15,4 +15,4 @@ No es la web oficial de la carrera. Los formularios de inscripción, contacto y 
 - Tipografía: Titillium Web
 - Recursos: diagonal de meta, líneas finas en rosa y fotografía tintada en azul
 
-HTML, CSS y JS estáticos, sin dependencias. Las imágenes están optimizadas en WebP (3,6 MB en total).
+HTML, CSS y JS estáticos, sin dependencias. Las imágenes están optimizadas en WebP (unos 3 MB en total).
