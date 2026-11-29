@@ -2,7 +2,7 @@
 
 Demo navegable del rediseño UX/UI que José Carlos Rivero propuso para la web de la 30.ª edición del Quijote Maratón (Ciudad Real). Forma parte de su portfolio en [josecarlosrivero.es](https://josecarlosrivero.es).
 
-No es la web oficial de la carrera. Los formularios de inscripción, contacto y clasificaciones están desactivados, y las páginas llevan `noindex` para no competir con la web real en buscadores.
+No es la web oficial de la carrera. Muestra el diseño tal como se entregó: la web oficial la mantiene y modifica la organización, por lo que ya no coincide con esta propuesta. Las fotografías las cedió la organización solo para uso en portfolio. Los formularios de inscripción, contacto y clasificaciones están desactivados, y las páginas llevan `noindex` para no competir con la web real en buscadores.
 
 ## Páginas (según el mapa del sitio "Después")
 - **Inicio:** `index.html`

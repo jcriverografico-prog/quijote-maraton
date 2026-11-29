@@ -495,3 +495,4 @@ h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.015em}
 }
 .rtable td:nth-child(4),.rtable td:nth-child(7),.rtable td:nth-child(8),.rtable th{white-space:nowrap}
 #media.res2{background-position:right center}
+.demo-bar{line-height:1.45;padding:7px 16px}
