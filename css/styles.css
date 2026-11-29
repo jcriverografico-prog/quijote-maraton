@@ -544,3 +544,34 @@ h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.015em}
   .g-10k,.g-media,.g-org2,.g-rafa,.g-org{grid-column:auto;grid-row:span 4}
   .g-mar,.g-kike,.g-anto{grid-column:1/-1;grid-row:span 3}
 }
+
+/* ---- Galería: proporciones del diseño original ---- */
+.gallery{padding:clamp(30px,3.6vw,60px) 0 clamp(40px,5vw,80px)}
+.gwrap{container-type:inline-size;width:min(70vw,1200px);margin:0 auto;display:grid;grid-template-columns:20.8fr 47.2fr 20.9fr;column-gap:5.5%;align-items:start}
+.gcol{display:flex;flex-direction:column;gap:2.8cqw}
+.gcol.side{margin-top:2.6cqw}
+.gwrap .gcard{position:relative;display:block;border-radius:1.8cqw;overflow:hidden;box-shadow:0 1.4cqw 3cqw rgba(0,0,0,.35);transition:transform .3s}
+.gwrap .gcard:hover{transform:translateY(-6px)}
+.gwrap .gcard.v{aspect-ratio:187/333}
+.gwrap .gcard.h{aspect-ratio:425/238}
+.gwrap .gcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.gwrap .gband{height:30%;min-height:0;padding:0 2cqw 1.2cqw;clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
+.gwrap .gband::before{height:12%;clip-path:polygon(0 100%,100% 0,100% 40%,0 140%)}
+.gwrap .gband small{font-size:1.5cqw;margin-bottom:.4cqw}
+.gwrap .gband b{font-size:2.9cqw;letter-spacing:.01em}
+.gwrap .gcard.h .gband{height:42%;padding:0 3.6cqw 1.6cqw}
+.gwrap .gcard.h .gband small{font-size:1.8cqw}
+.gwrap .gcard.h .gband b{font-size:3.5cqw}
+.gwrap .gtitle{grid-column:auto;grid-row:auto;font-size:5.6cqw;line-height:1.05;margin:3cqw 0 3.6cqw;color:var(--white);text-align:center;text-shadow:0 4px 16px rgba(0,0,0,.3)}
+.gwrap .gtop{top:1.2cqw;font-size:1.5cqw;left:2.6cqw;right:2.6cqw;text-shadow:none}
+.gwrap .gtop.l{text-align:left}.gwrap .gtop.r{text-align:right}
+@media (max-width:820px){
+  .gwrap{width:calc(100% - 32px);grid-template-columns:1fr 1fr;column-gap:12px}
+  .gcol{gap:12px}.gcol.side{margin-top:0}
+  .gcol.mid{grid-column:1/-1;grid-row:1;margin-bottom:12px}
+  .gwrap .gtitle{font-size:2rem;margin:20px 0}
+  .gwrap .gband small{font-size:.75rem}.gwrap .gband b{font-size:1.3rem}
+  .gwrap .gcard.h .gband small{font-size:.8rem}.gwrap .gcard.h .gband b{font-size:1.5rem}
+  .gwrap .gtop{font-size:.7rem;top:8px}
+  .gwrap .gcard{border-radius:14px}
+}
