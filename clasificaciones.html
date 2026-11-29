@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clasificaciones · Quijote Maratón</title>
-<meta name="description" content="Clasificaciones del Quijote Maratón por distancia: consulta, busca y descarga los resultados.">
+<meta name="description" content="Clasificaciones del Quijote Maratón por distancia: podio, buscador y descarga de resultados.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1b1a55">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,29 +30,7 @@
   </div>
 </header>
 <main>
-<section class="res2" id="maraton" style="background-image:url(img/clasif-sec-media.webp)"><div class="wrap reveal"><h2>Clasificaciones Maratón</h2><a class="btn btn-pink" href="#resultados" data-race="maraton">Ver clasificación</a></div></section><section class="res2" id="media" style="background-image:url(img/clasif-sec-10mil.webp)"><div class="wrap reveal"><h2>Clasificaciones 1/2 Maratón</h2><a class="btn btn-pink" href="#resultados" data-race="media">Ver clasificación</a></div></section><section class="res2" id="diez" style="background-image:url(img/clasif-sec-maraton.webp)"><div class="wrap reveal"><h2>Clasificaciones 10 Mil</h2><a class="btn btn-pink" href="#resultados" data-race="diez">Ver clasificación</a></div></section><section class="section results" id="resultados">
-  <div class="wrap">
-    <h2 class="title">Resultados <span class="pink">30.ª edición</span></h2>
-    <p class="sample">Datos ficticios de ejemplo para la demo.</p>
-    <div class="tabs" role="tablist">
-      <button role="tab" data-race="maraton" aria-selected="true">Maratón</button>
-      <button role="tab" data-race="media" aria-selected="false">1/2 Maratón</button>
-      <button role="tab" data-race="diez" aria-selected="false">10 Mil</button>
-    </div>
-    <div class="toolbar">
-      <label class="search"><span class="sr">Buscar</span><input type="search" id="q" placeholder="Busca por nombre, dorsal o club"></label>
-      <select id="cat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
-      <select id="sexo" aria-label="Sexo"><option value="">Todos</option><option value="M">Masculino</option><option value="F">Femenino</option></select>
-      <div class="dl"><button class="btn btn-outline" id="csv">Descargar CSV</button><button class="btn btn-pink" id="pdf">Descargar PDF</button></div>
-    </div>
-    <p class="count" id="count" aria-live="polite"></p>
-    <div class="table-wrap"><table class="rtable">
-      <thead><tr><th>Pos.</th><th>Dorsal</th><th>Nombre</th><th>Cat.</th><th>Pos. cat.</th><th>Club</th><th>Tiempo</th><th>Ritmo</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table></div>
-    <div class="more"><button class="btn btn-navy" id="more" style="width:auto">Ver más corredores</button></div>
-  </div>
-</section>
+<section class="res2" id="maraton" style="background-image:url(img/clasif-sec-media.webp)"><div class="wrap"><h2 class="reveal">Clasificaciones Maratón</h2><div class="rbox" data-race="maraton" aria-live="polite"></div></div></section><section class="res2" id="media" style="background-image:url(img/clasif-sec-10mil.webp)"><div class="wrap"><h2 class="reveal">Clasificaciones 1/2 Maratón</h2><div class="rbox" data-race="media" aria-live="polite"></div></div></section><section class="res2" id="diez" style="background-image:url(img/clasif-sec-maraton.webp)"><div class="wrap"><h2 class="reveal">Clasificaciones 10 Mil</h2><div class="rbox" data-race="diez" aria-live="polite"></div></div></section><p class="sample-note">Resultados ficticios de ejemplo para la demo.</p>
 
 </main>
 <footer class="footer">

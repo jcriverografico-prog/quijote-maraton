@@ -61,55 +61,75 @@
     return (cache[key] = lista);
   }
 
-  // ---- Interfaz ----
-  const $ = s => document.querySelector(s);
-  const rows = $('#rows'), q = $('#q'), cat = $('#cat'), sexo = $('#sexo'), count = $('#count'), more = $('#more');
-  let actual = 'maraton', visibles = 50, filtrados = [];
-
+  // ---- Interfaz: podio + buscador en cada sección ----
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const corto = n => { const [a, b] = n.split(' '); return `${a[0]}. ${b}`; };
+  const MED = ['oro', 'plata', 'bronce'];
+  const fila = p => `<tr${p.pos <= 3 ? ' class="podio"' : ''}><td>${p.pos}</td><td>${p.dorsal}</td><td>${p.nombre}</td><td>${p.cat}</td><td>${p.posCat}</td><td class="hide-s">${p.club}</td><td><b>${p.tiempo}</b></td><td class="hide-s">${p.ritmo}</td></tr>`;
+  const tabla = filas => `<div class="rt-wrap"><table class="rtable"><thead><tr><th>Pos.</th><th>Dorsal</th><th>Nombre</th><th>Cat.</th><th>Pos. cat.</th><th class="hide-s">Club</th><th>Tiempo</th><th class="hide-s">Ritmo</th></tr></thead><tbody>${filas}</tbody></table></div>`;
 
-  function rellenarCategorias() {
-    const cats = [...new Set(generar(actual).map(p => p.cat))].sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
-    cat.innerHTML = '<option value="">Todas las categorías</option>' + cats.map(c => `<option>${c}</option>`).join('');
+  function montar(box) {
+    const key = box.dataset.race, c = CARRERAS[key], lista = generar(key);
+    const top = lista.slice(0, 3);
+    box.innerHTML = `
+      <ol class="podium">${[top[1], top[0], top[2]].map(p => `
+        <li class="${MED[p.pos - 1]}"><span class="medal">${p.pos}</span><b>${corto(p.nombre)}</b><span class="time">${p.tiempo}</span><small>${p.club}</small></li>`).join('')}
+      </ol>
+      <form class="rsearch" role="search">
+        <label class="sr" for="q-${key}">Buscar en ${c.nombre}</label>
+        <input id="q-${key}" type="search" placeholder="Busca tu nombre o dorsal…" autocomplete="off">
+        <button class="btn btn-pink" type="submit">Buscar</button>
+      </form>
+      <p class="ractions"><button type="button" data-act="all">Ver todos (${lista.length})</button> · <button type="button" data-act="csv">CSV</button> · <button type="button" data-act="pdf">PDF</button></p>
+      <div class="rout"></div>`;
+    const input = box.querySelector('input'), out = box.querySelector('.rout');
+    let modo = null, visibles = 0;
+
+    const pintarTodos = () => {
+      out.innerHTML = tabla(lista.slice(0, visibles).map(fila).join('')) +
+        (visibles < lista.length ? `<p class="rmore"><button type="button" data-act="more">Ver 100 más</button> · <button type="button" data-act="close">Cerrar</button></p>` : `<p class="rmore"><button type="button" data-act="close">Cerrar</button></p>`);
+    };
+    const buscar = () => {
+      const t = norm(input.value.trim());
+      if (!t) { out.innerHTML = ''; modo = null; return; }
+      const r = lista.filter(p => norm(p.nombre).includes(t) || String(p.dorsal) === t || norm(p.club).includes(t));
+      modo = 'search';
+      out.innerHTML = r.length
+        ? `<p class="rcount">${r.length} resultado${r.length > 1 ? 's' : ''}${r.length > 10 ? ' · se muestran los 10 primeros' : ''}</p>` + tabla(r.slice(0, 10).map(fila).join('')) + `<p class="rmore"><button type="button" data-act="close">Cerrar</button></p>`
+        : `<p class="rcount">No hay ningún corredor con «${input.value}» en ${c.nombre}.</p>`;
+    };
+
+    box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); buscar(); });
+    input.addEventListener('input', () => { if (modo === 'search' || input.value.length > 2) buscar(); });
+    box.addEventListener('click', e => {
+      const act = e.target.dataset.act; if (!act) return;
+      if (act === 'all') { modo = 'all'; visibles = 25; input.value = ''; pintarTodos(); }
+      if (act === 'more') { visibles += 100; pintarTodos(); }
+      if (act === 'close') { out.innerHTML = ''; modo = null; input.value = ''; }
+      if (act === 'csv') descargar(key);
+      if (act === 'pdf') imprimir(box, key);
+    });
   }
 
-  function pintar() {
-    const texto = norm(q.value.trim());
-    filtrados = generar(actual).filter(p =>
-      (!cat.value || p.cat === cat.value) &&
-      (!sexo.value || p.sexo === sexo.value) &&
-      (!texto || norm(p.nombre).includes(texto) || String(p.dorsal).includes(texto) || norm(p.club).includes(texto)));
-    rows.innerHTML = filtrados.slice(0, visibles).map(p => `<tr${p.pos <= 3 ? ' class="podio"' : ''}>
-      <td>${p.pos}</td><td>${p.dorsal}</td><td>${p.nombre}</td><td>${p.cat}</td><td>${p.posCat}</td><td>${p.club}</td><td><b>${p.tiempo}</b></td><td>${p.ritmo}</td></tr>`).join('')
-      || '<tr><td colspan="8" class="empty">No hay corredores con ese criterio.</td></tr>';
-    count.textContent = `${CARRERAS[actual].nombre}: ${filtrados.length} de ${generar(actual).length} corredores`;
-    more.hidden = filtrados.length <= visibles;
-  }
-
-  function elegir(key) {
-    actual = key; visibles = 50; q.value = ''; sexo.value = '';
-    document.querySelectorAll('.tabs [data-race]').forEach(b => b.setAttribute('aria-selected', b.dataset.race === key));
-    rellenarCategorias(); pintar();
-  }
-
-  document.querySelectorAll('[data-race]').forEach(b => b.addEventListener('click', () => elegir(b.dataset.race)));
-  [q, cat, sexo].forEach(el => el.addEventListener('input', () => { visibles = 50; pintar(); }));
-  more.addEventListener('click', () => { visibles += 100; pintar(); });
-
-  $('#csv').addEventListener('click', () => {
+  function descargar(key) {
     const cab = ['Posición','Dorsal','Nombre','Sexo','Categoría','Posición categoría','Club','Tiempo','Ritmo'];
-    const lineas = [cab, ...filtrados.map(p => [p.pos, p.dorsal, p.nombre, p.sexo, p.cat, p.posCat, p.club, p.tiempo, p.ritmo])]
+    const lineas = [cab, ...generar(key).map(p => [p.pos, p.dorsal, p.nombre, p.sexo, p.cat, p.posCat, p.club, p.tiempo, p.ritmo])]
       .map(f => f.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';'));
     const blob = new Blob(['﻿' + lineas.join('\n')], { type: 'text/csv;charset=utf-8' });
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `clasificacion-${actual}-2026.csv` });
-    a.click(); URL.revokeObjectURL(a.href);
-  });
-  $('#pdf').addEventListener('click', () => {
-    const v = visibles; visibles = Infinity; pintar();
-    window.print();
-    visibles = v; pintar();
-  });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `clasificacion-${key}-2026.csv` });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
 
-  const inicial = location.hash.replace('#', '');
-  elegir(CARRERAS[inicial] ? inicial : 'maraton');
+  function imprimir(box, key) {
+    const hoja = document.createElement('div');
+    hoja.className = 'print-sheet';
+    hoja.innerHTML = `<h1>Clasificación ${CARRERAS[key].nombre} · Quijote Maratón 2026</h1><p>Resultados ficticios de ejemplo.</p>` + tabla(generar(key).map(fila).join(''));
+    document.body.append(hoja); document.body.classList.add('printing');
+    const fin = () => { hoja.remove(); document.body.classList.remove('printing'); removeEventListener('afterprint', fin); };
+    addEventListener('afterprint', fin);
+    window.print();
+    setTimeout(fin, 1500);
+  }
+
+  document.querySelectorAll('.rbox').forEach(montar);
 })();
