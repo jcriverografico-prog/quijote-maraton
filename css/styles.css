@@ -403,3 +403,35 @@ h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.015em}
   .rtable th{background:#1b1a55!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---- Home a escala de la original ---- */
+.hero{min-height:min(52vw,880px)}
+.hero .wrap{width:min(1360px,100% - 32px);padding:70px 0 140px}
+.hero h1{font-size:clamp(3.4rem,6.6vw,7rem);line-height:.92}
+.hero h1 span{font-size:.68em;margin-top:6px}
+.hero .quote{font-size:clamp(1.35rem,2.5vw,2.6rem);font-weight:300;margin:18px 0 34px}
+.hero .btn{font-size:clamp(1rem,1.2vw,1.3rem);padding:14px 26px}
+.home-sec{padding:80px 0 90px}
+.home-sec .wrap{width:min(1360px,100% - 32px)}
+.home-sec .title{font-size:clamp(2.2rem,3.6vw,4rem);margin-bottom:46px}
+.home-sec .cards,.home-sec .clasif{max-width:1360px;gap:clamp(20px,4vw,74px)}
+.home-sec .intro{max-width:1200px;font-size:clamp(1rem,1.15vw,1.3rem);margin-top:44px}
+.bcard .name{font-size:14cqw}
+.bcard .band{font-size:4.6cqw}
+.bcard .tag{font-size:5.6cqw}
+.bcard.clas .play{font-size:4.2cqw}
+.slide{padding:clamp(110px,11vw,190px) 0}
+.slide h2{font-size:clamp(2.2rem,3.8vw,4rem)}
+.slide p{font-size:clamp(1.05rem,1.3vw,1.4rem)}
+.slide .btn,.vistazo .btn{font-size:1.1rem;padding:14px 28px}
+.vistazo{padding:clamp(110px,10vw,170px) 0 clamp(130px,12vw,200px)}
+.vistazo .wrap{max-width:1000px}
+.vistazo h2{font-size:clamp(2.2rem,3.4vw,3.6rem)}
+.vistazo p{font-size:clamp(1rem,1.1vw,1.25rem)}
+
+/* Rayas: un solo haz de tres líneas que sube hacia la derecha y pasa por detrás de las tarjetas */
+.home-sec.lines::after{display:none}
+.home-sec.lines::before{top:auto;bottom:34%;left:-10%;right:-10%;height:150px;transform:rotate(-6.5deg);
+  background:linear-gradient(var(--pink),var(--pink)) 0 0/100% 2px no-repeat,linear-gradient(var(--pink),var(--pink)) 0 74px/100% 2px no-repeat,linear-gradient(var(--pink),var(--pink)) 0 148px/100% 2px no-repeat}
+.home-sec.clas-sec.lines::before{bottom:36%}
+@media (max-width:700px){.home-sec{padding:56px 0}.home-sec .cards,.home-sec .clasif{max-width:360px}.bcard .band{font-size:4.4cqw}}
