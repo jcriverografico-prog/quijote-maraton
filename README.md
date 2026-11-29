@@ -4,12 +4,11 @@ Demo navegable del rediseño UX/UI que José Carlos Rivero propuso para la web d
 
 No es la web oficial de la carrera. Los formularios de inscripción, contacto y clasificaciones están desactivados, y las páginas llevan `noindex` para no competir con la web real en buscadores.
 
-## Páginas
-- `index.html`: inicio, con el hero, "Elige tu batalla", el concurso de cartel, las clasificaciones e Instagram
-- `carreras.html`: 10 Mil, media maratón y maratón, con precios por plazo
-- `guia.html`: servicios, la carrera, cómo llegar, dónde dormir y qué ver
-- `actualidad.html`: novedades, concurso de cartel y ediciones anteriores
-- `clasificaciones.html`: clasificaciones y fotos por distancia
+## Páginas (según el mapa del sitio "Después")
+- **Inicio:** `index.html`
+- **Actividades paralelas:** `noticias.html`, `concurso-cartel.html`
+- **Las carreras:** `inscripciones.html`, `maraton.html`, `media-maraton.html`, `diez-mil.html`, `clasificaciones.html`, `galeria.html`, `ediciones-anteriores.html`
+- **Guía del corredor:** `servicios.html` (servicios, alojamientos y cómo llegar) y `turismo.html`
 
 ## Sistema visual
 - Colores: #1b1a55 (azul noche), #ff004d (rosa), #ffffff y #ffc947 (amarillo)

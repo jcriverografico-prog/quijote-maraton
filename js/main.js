@@ -8,7 +8,35 @@ if (btn && nav) {
   });
 }
 
-// Aviso de demo: acciones que en la web real llevarían a la inscripción, al contacto, etc.
+// Desplegables (clic en móvil y teclado; en escritorio también se abren al pasar el ratón)
+document.querySelectorAll('.nav > li > button').forEach(b => {
+  b.addEventListener('click', () => {
+    const li = b.parentElement;
+    const open = !li.classList.contains('open');
+    document.querySelectorAll('.nav > li.open').forEach(x => x.classList.remove('open'));
+    li.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', open);
+  });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav')) document.querySelectorAll('.nav > li.open').forEach(x => x.classList.remove('open'));
+});
+document.querySelectorAll('.sub a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  document.querySelectorAll('.nav > li.open').forEach(x => x.classList.remove('open'));
+}));
+
+// Slider de la portada
+const slides = document.querySelectorAll('.slide');
+if (slides.length) {
+  let i = 0;
+  const show = n => { slides[i].classList.remove('active'); i = (n + slides.length) % slides.length; slides[i].classList.add('active'); };
+  document.querySelector('.arrow.prev').addEventListener('click', () => show(i - 1));
+  document.querySelector('.arrow.next').addEventListener('click', () => show(i + 1));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => show(i + 1), 7000);
+}
+
+// Aviso de demo
 const modal = document.getElementById('demo-modal');
 document.querySelectorAll('[data-demo]').forEach(el => {
   el.addEventListener('click', e => {
@@ -25,8 +53,8 @@ if (modal) {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
 }
 
-// Aparición suave al hacer scroll
+// Aparición suave
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-}, { threshold: .12 }) : null;
+}, { threshold: .1 }) : null;
 document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
